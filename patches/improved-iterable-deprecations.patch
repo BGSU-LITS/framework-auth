@@ -1,0 +1,39 @@
+diff --git a/src/functions/iterable_max.php b/src/functions/iterable_max.php
+index 2762ae1..08fdd4e 100644
+--- a/src/functions/iterable_max.php
++++ b/src/functions/iterable_max.php
+@@ -9,7 +9,7 @@ namespace Improved;
+  * @param callable|null $compare
+  * @return mixed
+  */
+-function iterable_max(iterable $iterable, callable $compare = null)
++function iterable_max(iterable $iterable, ?callable $compare = null)
+ {
+     $first = true;
+     $max = null;
+diff --git a/src/functions/iterable_min.php b/src/functions/iterable_min.php
+index 21dec89..32e7f90 100644
+--- a/src/functions/iterable_min.php
++++ b/src/functions/iterable_min.php
+@@ -9,7 +9,7 @@ namespace Improved;
+  * @param callable|null $compare
+  * @return mixed
+  */
+-function iterable_min(iterable $iterable, callable $compare = null)
++function iterable_min(iterable $iterable, ?callable $compare = null)
+ {
+     $first = true;
+     $min = null;
+diff --git a/src/functions/iterable_unique.php b/src/functions/iterable_unique.php
+index f7715fe..04aca32 100644
+--- a/src/functions/iterable_unique.php
++++ b/src/functions/iterable_unique.php
+@@ -9,7 +9,7 @@ namespace Improved;
+  * @param callable|null $serialize  Callable function to serialize the value
+  * @return \Generator
+  */
+-function iterable_unique(iterable $iterable, callable $serialize = null): \Generator
++function iterable_unique(iterable $iterable, ?callable $serialize = null): \Generator
+ {
+     $fastMap = []; // entries as keys, entry must be a string
+     $slowMap = []; // non-string entries

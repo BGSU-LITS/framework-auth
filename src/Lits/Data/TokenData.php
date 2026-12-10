@@ -89,7 +89,7 @@ final class TokenData extends DatabaseData
                 ->andWhere(field('token')->eq($token)),
         );
 
-        /** @var array<string, string|null>|null $row */
+        /** @var array<string, string|null>|false $row */
         $row = $statement->fetch(\PDO::FETCH_ASSOC);
 
         if (\is_array($row)) {
@@ -109,8 +109,8 @@ final class TokenData extends DatabaseData
     }
 
     /**
-     * @throws \PDOException
      * @throws DuplicateInsertException
+     * @throws \PDOException
      */
     public function save(): void
     {

@@ -15,6 +15,9 @@ use Slim\Exception\HttpUnauthorizedException;
 
 final class AuthMiddleware extends JasnyAuthMiddleware
 {
+    #[\Override]
+    protected ?\Closure $getSession = null;
+
     private ?AuthConfig $config = null;
     private ?Context $context = null;
 

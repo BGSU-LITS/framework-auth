@@ -77,7 +77,7 @@ final class UserData extends DatabaseData implements User
                 ->where(field('id')->eq($id)),
         );
 
-        /** @var array<string, string|null>|null $row */
+        /** @var array<string, string|null>|false $row */
         $row = $statement->fetch(\PDO::FETCH_ASSOC);
 
         if (\is_array($row)) {
@@ -109,7 +109,7 @@ final class UserData extends DatabaseData implements User
                 ->where(field('username')->eq($username)),
         );
 
-        /** @var array<string, string|null>|null $row */
+        /** @var array<string, string|null>|false $row */
         $row = $statement->fetch(\PDO::FETCH_ASSOC);
 
         if (\is_array($row)) {
@@ -185,8 +185,8 @@ final class UserData extends DatabaseData implements User
     }
 
     /**
-     * @throws \PDOException
      * @throws DuplicateInsertException
+     * @throws \PDOException
      */
     public function save(): void
     {

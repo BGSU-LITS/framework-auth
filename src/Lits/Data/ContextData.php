@@ -61,7 +61,7 @@ final class ContextData extends DatabaseData implements ContextInterface
                 ->andWhere(field('context')->eq($this->context)),
         );
 
-        /** @var array<string, string|null>|null $row */
+        /** @var array<string, string|null>|false $row */
         $row = $statement->fetch(\PDO::FETCH_ASSOC);
 
         if (\is_array($row)) {
